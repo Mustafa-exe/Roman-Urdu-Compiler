@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RomanC IDE</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="titlebar">
+    <span class="mark" aria-hidden="true">›_</span>
+    <strong>RomanC IDE</strong>
+    <span class="muted project">romanc-lab-01</span>
+    <span class="muted end">Educational Lab</span>
+  </header>
+  <section class="toolbar" aria-label="Workspace controls">
+    <button id="new-file">＋ New</button>
+    <button id="open-file">Open…</button>
+    <input id="import-file" type="file" accept=".rc,.cfg,.json,.tac,.asm,.txt" hidden>
+    <button id="download">Download</button>
+    <label class="control">Parser
+      <select id="parser">
+        <option>LL(1)</option><option>Recursive Descent</option><option>SLR(1)</option>
+        <option>CLR(1)</option><option>LALR(1)</option><option>LR(0)</option>
+        <option>Shift-Reduce</option><option>Operator Precedence</option>
+      </select>
+    </label>
+    <button class="primary" id="analyze">Analyze</button>
+    <button disabled title="Compiler backend unavailable">Compile</button>
+    <button disabled title="Execution backend unavailable">Run</button>
+    <button class="end" id="theme">Light theme</button>
+  </section>
+  <main class="workspace">
+    <nav class="rail" aria-label="Panels">
+      <button id="toggle-explorer" aria-controls="explorer" aria-expanded="true" title="Explorer" aria-label="Explorer">▤</button>
+      <button id="toggle-pipeline" aria-controls="pipeline" aria-expanded="true" title="Compiler pipeline" aria-label="Compiler pipeline">⋮</button>
+      <button id="show-problems" title="Problems" aria-label="Problems">!</button>
+    </nav>
+    <aside id="explorer" class="explorer" aria-label="Explorer">
+      <h2>Project Files</h2>
+      <div id="file-list"></div>
+    </aside>
+    <div class="workbench">
+      <div class="upper">
+        <section class="editor" aria-label="Code editor">
+          <div class="editor-tab"><span class="file-icon" aria-hidden="true">◇</span> <span id="editor-file"></span></div>
+          <div id="breadcrumb" class="breadcrumb"></div>
+          <div class="source">
+            <div id="lines" aria-hidden="true"></div>
+            <div class="code">
+              <pre id="highlight" aria-hidden="true"></pre>
+              <textarea id="source" aria-label="Source code" spellcheck="false" wrap="off"></textarea>
+            </div>
+          </div>
+        </section>
+        <aside id="pipeline" class="pipeline" aria-label="Compiler pipeline">
+          <h2>Compiler Pipeline <span id="pipeline-status" class="badge">Pending</span></h2>
+          <div id="phases"></div>
+        </aside>
+      </div>
+      <section class="console" aria-label="Developer console">
+        <div id="console-tabs" class="console-tabs" role="tablist" aria-label="Console views"></div>
+        <div id="console-content" role="tabpanel" tabindex="0"><pre id="console-output"></pre></div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <span id="status-file"></span><span id="cursor"></span><span id="status-parser"></span>
+    <span id="status-analysis" class="end" role="status">Ready</span>
+  </footer>
+</body>
+</html>
